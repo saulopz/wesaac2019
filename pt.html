@@ -60,13 +60,9 @@ table.grid { width: 100%; border-collapse: collapse; font-size: .95rem; min-widt
 .papers .title:hover { color: var(--accent); text-decoration: underline; }
 .authors { color: var(--muted); margin: .2rem 0 0; font-size: .95rem; }
 .links { margin: .25rem 0 0; font-size: .85rem; color: var(--muted); }
-.badge { display: inline-block; margin-left: .5rem; padding: 0 .45rem; border: 1px solid var(--warm); border-radius: 99px; color: var(--warm); font-size: .75rem; font-weight: 600; vertical-align: .1em; }
+.best li { grid-template-columns: 1fr; }
+.badge { text-decoration: none; white-space: nowrap; display: inline-block; margin-left: .5rem; padding: 0 .45rem; border: 1px solid var(--warm); border-radius: 99px; color: var(--warm); font-size: .75rem; font-weight: 600; vertical-align: .1em; }
 
-.venues { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
-.venue { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; }
-.venue h4 { margin: 0 0 .5rem; font-size: 1rem; }
-.venue ul { padding-left: 1.1rem; margin: 0; }
-.venue li { margin: .5rem 0; font-size: .95rem; }
 
 .talks { display: grid; gap: 1rem; }
 .talk { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem 1.5rem; }
@@ -134,7 +130,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
  <h2>Anais</h2>
  <div class="proc">
   <a class="button" href="paper/AnaisWesaac2019Completo.pdf">Baixar os anais completos (PDF)</a>
-  <p>28 artigos, apresentados em cinco sessões técnicas. Cada artigo e seus slides estão listados no programa abaixo.</p>
+  <p>28 artigos, apresentados em cinco sessões técnicas. Cada artigo e seus slides estão listados no programa abaixo.<br>Também disponível na SBC OpenLib: <a href="https://doi.org/10.5753/wesaac.2019">DOI 10.5753/wesaac.2019</a></p>
  </div>
 </section>
 
@@ -163,7 +159,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">10:30</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_7.pdf">Análise Comparativa entre Ferramentas de Simulação Multiagente</a> <span class="badge">ICCEEg</span>
+    <a class="title" href="paper/WESAAC_2019_paper_7.pdf">Análise Comparativa entre Ferramentas de Simulação Multiagente</a>
     <p class="authors">Ricardo A. Machado, Giulia B. Silveira, Marla P. Melo, Cleo Z. Billa, Diana Francisca Adamatti</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_7.pdf">PDF</a> · <a href="slide/7.pdf">slides</a> · Anais, pp. 14–24</p>
    </div>
@@ -171,7 +167,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">10:50</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_4.pdf">Uma Revisão dos Métodos para Geração e Execução de Testes em Sistemas Multiagentes</a> <span class="badge">ICCEEg</span>
+    <a class="title" href="paper/WESAAC_2019_paper_4.pdf">Uma Revisão dos Métodos para Geração e Execução de Testes em Sistemas Multiagentes</a>
     <p class="authors">Ricardo Machado, Eder Gonçalves</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_4.pdf">PDF</a> · Anais, pp. 25–35</p>
    </div>
@@ -179,7 +175,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">11:10</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_19.pdf">Scrumie: Jogo orientado a agentes para ensino de Scrum</a> <span class="badge">ADCAIJ</span>
+    <a class="title" href="paper/WESAAC_2019_paper_19.pdf">Scrumie: Jogo orientado a agentes para ensino de Scrum</a> <a class="badge" href="https://doi.org/10.22456/2175-2745.98203" title="Versão estendida publicada na RITA (2020)">★ RITA 2020</a>
     <p class="authors">Bruna Costa Cons, Leonardo Lima Marinho, Suelen Regina C. Dos Santos, Marcelo Schots, Vera Werneck</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_19.pdf">PDF</a> · <a href="slide/19.pdf">slides</a> · Anais, pp. 36–47</p>
    </div>
@@ -200,7 +196,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">14:00</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_1.pdf">Slavery in Material Agent Societies</a> <span class="badge">ADCAIJ</span>
+    <a class="title" href="paper/WESAAC_2019_paper_1.pdf">Slavery in Material Agent Societies</a>
     <p class="authors">Antonio Carlos Rocha Costa</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_1.pdf">PDF</a> · <a href="slide/1.pdf">slides</a> · Anais, pp. 60–70</p>
    </div>
@@ -208,7 +204,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">14:20</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_20.pdf">Instituições em Sistemas Multiagentes à luz da Teria da Construção da Realidade Social</a>
+    <a class="title" href="paper/WESAAC_2019_paper_20.pdf">Instituições em Sistemas Multiagentes à luz da Teoria da Construção da Realidade Social</a>
     <p class="authors">Rafhael Cunha, Jomi Hübner, Maiquel de Brito</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_20.pdf">PDF</a> · <a href="slide/20.pdf">slides</a> · Anais, pp. 71–81</p>
    </div>
@@ -216,7 +212,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">14:40</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_31.pdf">Efeitos de Estratégias de Distribuição de Recompensas em Coalizões Baseadas em Agentes: Resultados Preliminares</a> <span class="badge">RITA</span>
+    <a class="title" href="paper/WESAAC_2019_paper_31.pdf">Efeitos de Estratégias de Distribuição de Recompensas em Coalizões Baseadas em Agentes: Resultados Preliminares</a> <a class="badge" href="https://doi.org/10.22456/2175-2745.94845" title="Versão estendida publicada na RITA (2020)">★ RITA 2020</a>
     <p class="authors">Luís Gustavo Ludescher, Jaime Sichman</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_31.pdf">PDF</a> · <a href="slide/31.pdf">slides</a> · Anais, pp. 83–94</p>
    </div>
@@ -224,7 +220,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">15:10</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_24.pdf">Protocolo de Interação Entre SMA Embarcados Bio-Inspirado na Relação de Predatismo</a> <span class="badge">ICCEEg</span>
+    <a class="title" href="paper/WESAAC_2019_paper_24.pdf">Protocolo de Interação Entre SMA Embarcados Bio-Inspirado na Relação de Predatismo</a>
     <p class="authors">Vinicius Souza de Jesus, Fabian Cesar Pereira Brandão Manoel, Carlos Eduardo Pantoja</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_24.pdf">PDF</a> · <a href="slide/24.pdf">slides</a> · Anais, pp. 95–106</p>
    </div>
@@ -232,7 +228,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">15:35</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_10.pdf">Modelagem Baseada em Agentes para Análise de Recursos Hídricos</a> <span class="badge">RITA</span>
+    <a class="title" href="paper/WESAAC_2019_paper_10.pdf">Modelagem Baseada em Agentes para Análise de Recursos Hídricos</a> <a class="badge" href="https://doi.org/10.22456/2175-2745.94319" title="Versão estendida publicada na RITA (2020)">★ RITA 2020</a>
     <p class="authors">Giovani Farias, Miriam Born, Bruna Leitzke, Marilton Aguiar, Diana Francisca Adamatti</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_10.pdf">PDF</a> · <a href="slide/10.pdf">slides</a> · Anais, pp. 107–118</p>
    </div>
@@ -245,7 +241,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">8:00</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_6.pdf">Finding new routes for integrating Multi-Agent Systems using Apache Camel</a> <span class="badge">ADCAIJ</span>
+    <a class="title" href="paper/WESAAC_2019_paper_6.pdf">Finding new routes for integrating Multi-Agent Systems using Apache Camel</a>
     <p class="authors">Cleber Jorge Amaral, Sérgio Pereira Bernardes, Mateus Conceição, Jomi Fred Hubner, Luis Pedro Arenhart Lampert, Otavio Arruda Matoso, Maicon Rafael Zatelli</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_6.pdf">PDF</a> · <a href="slide/6.pdf">slides</a> · Anais, pp. 119–130</p>
    </div>
@@ -253,8 +249,8 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">8:20</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_22.pdf">Exposing agents as web services: a case study using JADE and SPADE</a> <span class="badge">ADCAIJ</span>
-    <p class="authors">Henrique Rodrigues, Arthur Casals, Anarosa Alves Franco Brandão</p>
+    <a class="title" href="paper/WESAAC_2019_paper_22.pdf">Exposing agents as web services: a case study using JADE and SPADE</a>
+    <p class="authors">Henrique Donâncio, Arthur Casals, Anarosa Alves Franco Brandão</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_22.pdf">PDF</a> · <a href="slide/22.pdf">slides</a> · Anais, pp. 131–142</p>
    </div>
   </li>
@@ -269,7 +265,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">9:00</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_16.pdf">Algoritmo distribuído para autorrecuperação de smart grids utilizando um sistema multiagente reativo</a> <span class="badge">ADCAIJ</span>
+    <a class="title" href="paper/WESAAC_2019_paper_16.pdf">Algoritmo distribuído para autorrecuperação de smart grids utilizando um sistema multiagente reativo</a> <a class="badge" href="https://doi.org/10.22456/2175-2745.97479" title="Versão estendida publicada na RITA (2020)">★ RITA 2020</a>
     <p class="authors">Italo Ramon Campos, Filipe Saraiva</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_16.pdf">PDF</a> · <a href="slide/16.pdf">slides</a> · Anais, pp. 155–166</p>
    </div>
@@ -277,7 +273,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">9:20</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_18.pdf">Mosaik e PADE: Sistemas Multiagentes e Co-Simulação para Modelagem de Redes Elétricas Inteligentes</a> <span class="badge">RITA</span>
+    <a class="title" href="paper/WESAAC_2019_paper_18.pdf">Mosaik e PADE: Sistemas Multiagentes e Co-Simulação para Modelagem de Redes Elétricas Inteligentes</a> <a class="badge" href="https://doi.org/10.22456/2175-2745.95095" title="Versão estendida publicada na RITA (2020)">★ RITA 2020</a>
     <p class="authors">Lucas Melo, Filipe Saraiva, Ruth Leão, Raimundo Sampaio, Giovanni Barroso</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_18.pdf">PDF</a> · <a href="slide/18.pdf">slides</a> · Anais, pp. 167–178</p>
    </div>
@@ -285,7 +281,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">9:40</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_21.pdf">Arisa Nest – Uma Plataforma Baseada na Nuvem para Desenvolvimento de Assistentes Virtuais</a> <span class="badge">ADCAIJ</span>
+    <a class="title" href="paper/WESAAC_2019_paper_21.pdf">Arisa Nest – Uma Plataforma Baseada na Nuvem para Desenvolvimento de Assistentes Virtuais</a> <a class="badge" href="https://doi.org/10.22456/2175-2745.97411" title="Versão estendida publicada na RITA (2020)">★ RITA 2020</a>
     <p class="authors">Saulo Popov Zambiasi, Ricardo J. Rabelo</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_21.pdf">PDF</a> · <a href="slide/21.pdf">slides</a> · Anais, pp. 179–192</p>
    </div>
@@ -351,7 +347,7 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
   <li>
    <span class="time">8:00</span>
    <div>
-    <a class="title" href="paper/WESAAC_2019_paper_15.pdf">Tolerância a Faltas em Sistemas Multiagentes Multidimensionais</a> <span class="badge">ADCAIJ</span>
+    <a class="title" href="paper/WESAAC_2019_paper_15.pdf">Tolerância a Faltas em Sistemas Multiagentes Multidimensionais</a>
     <p class="authors">Luis Pedro Arenhart Lampert, Jomi Fred Hubner, Maicon Rafael Zatelli</p>
     <p class="links"><a href="paper/WESAAC_2019_paper_15.pdf">PDF</a> · <a href="slide/15.pdf">slides</a> · Anais, pp. 230–235</p>
    </div>
@@ -451,21 +447,39 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
 
 <section id="best-papers">
  <h2>Melhores artigos</h2>
- <p>Artigos selecionados foram convidados a enviar versões estendidas para as seguintes revistas.</p>
- <div class="venues">
-<div class="venue">
- <h4><a href="https://seer.ufrgs.br/rita">RITA: Revista de Informática Teórica e Aplicada</a></h4>
- <ul><li><a href="paper/WESAAC_2019_paper_10.pdf">Modelagem Baseada em Agentes para Análise de Recursos Hídricos</a><br><span class="authors">Giovani Farias, Miriam Born, Bruna Leitzke, Marilton Aguiar, Diana Francisca Adamatti</span></li><li><a href="paper/WESAAC_2019_paper_31.pdf">Efeitos de Estratégias de Distribuição de Recompensas em Coalizões Baseadas em Agentes: Resultados Preliminares</a><br><span class="authors">Luís Gustavo Ludescher, Jaime Sichman</span></li><li><a href="paper/WESAAC_2019_paper_18.pdf">Mosaik e PADE: Sistemas Multiagentes e Co-Simulação para Modelagem de Redes Elétricas Inteligentes</a><br><span class="authors">Lucas Melo, Filipe Saraiva, Ruth Leão, Raimundo Sampaio, Giovanni Barroso</span></li></ul>
-</div>
-<div class="venue">
- <h4><a href="https://adcaij.usal.es">ADCAIJ: Advances in Distributed Computing and Artificial Intelligence Journal</a></h4>
- <ul><li><a href="paper/WESAAC_2019_paper_15.pdf">Tolerância a Faltas em Sistemas Multiagentes Multidimensionais</a><br><span class="authors">Luis Pedro Arenhart Lampert, Jomi Fred Hubner, Maicon Rafael Zatelli</span></li><li><a href="paper/WESAAC_2019_paper_6.pdf">Finding new routes for integrating Multi-Agent Systems using Apache Camel</a><br><span class="authors">Cleber Jorge Amaral, Sérgio Pereira Bernardes, Mateus Conceição, Jomi Fred Hubner, Luis Pedro Arenhart Lampert, Otavio Arruda Matoso, Maicon Rafael Zatelli</span></li><li><a href="paper/WESAAC_2019_paper_16.pdf">Algoritmo distribuído para autorrecuperação de smart grids utilizando um sistema multiagente reativo</a><br><span class="authors">Italo Ramon Campos, Filipe Saraiva</span></li><li><a href="paper/WESAAC_2019_paper_22.pdf">Exposing agents as web services: a case study using JADE and SPADE</a><br><span class="authors">Henrique Rodrigues, Arthur Casals, Anarosa Alves Franco Brandão</span></li><li><a href="paper/WESAAC_2019_paper_1.pdf">Slavery in Material Agent Societies</a><br><span class="authors">Antonio Carlos Rocha Costa</span></li><li><a href="paper/WESAAC_2019_paper_21.pdf">Arisa Nest – Uma Plataforma Baseada na Nuvem para Desenvolvimento de Assistentes Virtuais</a><br><span class="authors">Saulo Popov Zambiasi, Ricardo J. Rabelo</span></li><li><a href="paper/WESAAC_2019_paper_19.pdf">Scrumie: Jogo orientado a agentes para ensino de Scrum</a><br><span class="authors">Bruna Costa Cons, Leonardo Lima Marinho, Suelen Regina C. Dos Santos, Marcelo Schots, Vera Werneck</span></li></ul>
-</div>
-<div class="venue">
- <h4><a href="https://www.icceeg.c3.furg.br">ICCEEg: Revista Jr de Iniciação Científica em Ciências Exatas e Engenharia</a></h4>
- <ul><li><a href="paper/WESAAC_2019_paper_24.pdf">Protocolo de Interação Entre SMA Embarcados Bio-Inspirado na Relação de Predatismo</a><br><span class="authors">Vinicius Souza de Jesus, Fabian Cesar Pereira Brandão Manoel, Carlos Eduardo Pantoja</span></li><li><a href="paper/WESAAC_2019_paper_4.pdf">Uma Revisão dos Métodos para Geração e Execução de Testes em Sistemas Multiagentes</a><br><span class="authors">Ricardo Machado, Eder Gonçalves</span></li><li><a href="paper/WESAAC_2019_paper_7.pdf">Análise Comparativa entre Ferramentas de Simulação Multiagente</a><br><span class="authors">Ricardo A. Machado, Giulia B. Silveira, Marla P. Melo, Cleo Z. Billa, Diana Francisca Adamatti</span></li></ul>
-</div>
- </div>
+ <p>As versões estendidas de seis artigos selecionados foram publicadas numa edição especial da <a href="https://seer.ufrgs.br/index.php/rita/issue/view/RITA_Vol27_Nr2">RITA: Revista de Informática Teórica e Aplicada, v. 27, n. 2 (2020)</a>, organizada pelo comitê do WESAAC 2019.</p>
+ <ol class="papers best">
+  <li>
+   <a class="title" href="https://doi.org/10.22456/2175-2745.94319">Water Resources Analysis: An Approach based on Agent-Based Modeling</a>
+   <p class="authors">Giovani Farias, Bruna Leitzke, Míriam Born, Marilton Aguiar, Diana Adamatti</p>
+   <p class="links">RITA v. 27, n. 2, pp. 81–95 · <a href="https://doi.org/10.22456/2175-2745.94319">DOI 10.22456/2175-2745.94319</a> · versão do evento: <a href="paper/WESAAC_2019_paper_10.pdf">PDF</a></p>
+  </li>
+  <li>
+   <a class="title" href="https://doi.org/10.22456/2175-2745.94845">Effects of reward distribution strategies and perseverance profiles on agent-based coalitions dynamics</a>
+   <p class="authors">Luís Gustavo Ludescher, Jaime Simão Sichman</p>
+   <p class="links">RITA v. 27, n. 2, pp. 96–106 · <a href="https://doi.org/10.22456/2175-2745.94845">DOI 10.22456/2175-2745.94845</a> · versão do evento: <a href="paper/WESAAC_2019_paper_31.pdf">PDF</a></p>
+  </li>
+  <li>
+   <a class="title" href="https://doi.org/10.22456/2175-2745.95095">Mosaik and PADE: Multiagents and Co-simulation for smart grids modeling</a>
+   <p class="authors">Lucas Silveira Melo, Filipe Saraiva, Ruth Leão, Raimundo Furtado Sampaio, Giovanni Cordeiro Barroso</p>
+   <p class="links">RITA v. 27, n. 2, pp. 107–115 · <a href="https://doi.org/10.22456/2175-2745.95095">DOI 10.22456/2175-2745.95095</a> · versão do evento: <a href="paper/WESAAC_2019_paper_18.pdf">PDF</a></p>
+  </li>
+  <li>
+   <a class="title" href="https://doi.org/10.22456/2175-2745.97411">Arisa Nest – A Cloud-Based Platform for Development of Virtual Assistant</a>
+   <p class="authors">Saulo Popov Zambiasi, Ricardo J. Rabelo</p>
+   <p class="links">RITA v. 27, n. 2, pp. 116–126 · <a href="https://doi.org/10.22456/2175-2745.97411">DOI 10.22456/2175-2745.97411</a> · versão do evento: <a href="paper/WESAAC_2019_paper_21.pdf">PDF</a></p>
+  </li>
+  <li>
+   <a class="title" href="https://doi.org/10.22456/2175-2745.97479">Reactive multi-agent system applied to self-healing in Smart Grids</a>
+   <p class="authors">Italo Ramon da Costa Campos, Filipe Saraiva</p>
+   <p class="links">RITA v. 27, n. 2, pp. 127–139 · <a href="https://doi.org/10.22456/2175-2745.97479">DOI 10.22456/2175-2745.97479</a> · versão do evento: <a href="paper/WESAAC_2019_paper_16.pdf">PDF</a></p>
+  </li>
+  <li>
+   <a class="title" href="https://doi.org/10.22456/2175-2745.98203">Scrumie: Scrum Teaching Agent Oriented Game</a>
+   <p class="authors">Leonardo Lima Marinho, Suelen Regina C. dos Santos, Leonardo Andrade, Bruna Costa Cons, Marcelo Schots, Vera Maria Werneck</p>
+   <p class="links">RITA v. 27, n. 2, pp. 140–152 · <a href="https://doi.org/10.22456/2175-2745.98203">DOI 10.22456/2175-2745.98203</a> · versão do evento: <a href="paper/WESAAC_2019_paper_19.pdf">PDF</a></p>
+  </li>
+ </ol>
 </section>
 
 <section id="committees">
