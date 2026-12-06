@@ -80,6 +80,9 @@ details summary { cursor: pointer; color: var(--accent); }
 .chairs p { margin: 0; }
 .reviewers { columns: 16rem; font-size: .92rem; padding-left: 1.1rem; }
 
+.featured { margin: 0 0 1.5rem; }
+.featured img { width: 100%; height: auto; border-radius: 6px; display: block; }
+.featured figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 .gallery { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
 .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; background: var(--line); display: block; }
 
@@ -478,6 +481,10 @@ footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); c
 
 <section id="gallery">
  <h2>Galeria</h2>
+ <figure class="featured">
+  <a href="img/evento.jpg"><img src="img/evento.jpg" alt="Participantes do WESAAC 2019 na UFSC" loading="lazy"></a>
+  <figcaption>Participantes do WESAAC 2019 na UFSC</figcaption>
+ </figure>
  <div class="gallery">
   <a href="img/gallery/IMG_20190502_082305233.jpg"><img src="img/gallery/thumb/IMG_20190502_082305233.jpg" alt="" loading="lazy"></a>
   <a href="img/gallery/IMG_20190502_082320009.jpg"><img src="img/gallery/thumb/IMG_20190502_082320009.jpg" alt="" loading="lazy"></a>
