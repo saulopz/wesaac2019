@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WESAAC 2019 · Workshop-School on Agents, Environments, and Applications</title>
+<meta name="description" content="WESAAC 2019, held at UFSC, Florianópolis, Brazil, on 2–4 May 2019. Program, proceedings, lectures and photos.">
+<style>
+:root {
+  --ink: #1b2330; --muted: #5b6575; --paper: #fbfaf7; --card: #ffffff;
+  --line: #e3e0d8; --accent: #1f4e8c; --warm: #b86b00; --warm-bg: #fff3df;
+  --serif: "Iowan Old Style", "Charter", "Georgia", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e7e9ee; --muted: #a3abb8; --paper: #14181f; --card: #1b212b;
+          --line: #2c3442; --accent: #8db4ec; --warm: #f0b45a; --warm-bg: #2d2516; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { margin: 0; font: 1.0625rem/1.6 var(--sans); color: var(--ink); background: var(--paper); }
+a { color: var(--accent); text-underline-offset: .15em; }
+h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.25; }
+.wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+
+header.hero { padding: 4rem 0 3rem; border-bottom: 1px solid var(--line); }
+.hero .edition { font: 600 .85rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--warm); margin: 0; }
+.hero h1 { margin: .75rem 0 1rem; }
+.hero h1 img { display: block; width: 100%; max-width: 40rem; height: auto; border-radius: 6px; }
+.lang { margin-left: auto; font-weight: 600; }
+.hero .full { font-size: 1.25rem; color: var(--muted); margin: 0 0 1.5rem; }
+.hero .when { font-weight: 600; margin: 0; }
+.archive { margin-top: 2rem; padding: .8rem 1rem; background: var(--warm-bg); border-left: 4px solid var(--warm); border-radius: 4px; font-size: .95rem; }
+
+nav { position: sticky; top: 0; z-index: 9; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav ul { display: flex; gap: 1.25rem; overflow-x: auto; list-style: none; margin: 0 auto; padding: .8rem 1.25rem; max-width: 60rem; }
+nav a { color: var(--ink); text-decoration: none; font-size: .95rem; white-space: nowrap; }
+nav a:hover { color: var(--accent); }
+
+main > section { padding: 3.5rem 0 1rem; }
+main h2 { font-size: 2rem; margin: 0 0 1rem; }
+.lead { font-size: 1.15rem; }
+
+.button { display: inline-block; padding: .75rem 1.3rem; border-radius: 6px; background: var(--accent); color: var(--paper); font-weight: 600; text-decoration: none; }
+.proc { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; padding: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.proc p { margin: 0; color: var(--muted); }
+
+.grid-wrap { overflow-x: auto; }
+table.grid { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 34rem; }
+.grid th, .grid td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.grid thead th { font-family: var(--serif); font-size: 1.05rem; }
+.grid tbody th { color: var(--muted); font-weight: 500; width: 4.5rem; }
+
+.session h3 { font-size: 1.35rem; margin: 2.5rem 0 .5rem; }
+.session small { font: 500 .9rem var(--sans); color: var(--muted); margin-left: .5rem; }
+.papers { list-style: none; padding: 0; margin: 0; }
+.papers li { display: grid; grid-template-columns: 3.5rem 1fr; gap: .75rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+.papers .time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.papers .title { font-weight: 600; text-decoration: none; color: var(--ink); }
+.papers .title:hover { color: var(--accent); text-decoration: underline; }
+.authors { color: var(--muted); margin: .2rem 0 0; font-size: .95rem; }
+.links { margin: .25rem 0 0; font-size: .85rem; color: var(--muted); }
+.badge { display: inline-block; margin-left: .5rem; padding: 0 .45rem; border: 1px solid var(--warm); border-radius: 99px; color: var(--warm); font-size: .75rem; font-weight: 600; vertical-align: .1em; }
+
+.venues { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.venue { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; }
+.venue h4 { margin: 0 0 .5rem; font-size: 1rem; }
+.venue ul { padding-left: 1.1rem; margin: 0; }
+.venue li { margin: .5rem 0; font-size: .95rem; }
+
+.talks { display: grid; gap: 1rem; }
+.talk { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem 1.5rem; }
+.talk .kind { margin: 0; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--warm); font-weight: 600; }
+.talk h3 { margin: .3rem 0; font-size: 1.25rem; }
+.talk .speaker { margin: 0 0 .75rem; font-weight: 600; }
+details summary { cursor: pointer; color: var(--accent); }
+
+.chairs { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.chairs h4 { margin: 0 0 .25rem; font: 600 .8rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.chairs p { margin: 0; }
+.reviewers { columns: 16rem; font-size: .92rem; padding-left: 1.1rem; }
+
+.gallery { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; background: var(--line); display: block; }
+
+.logos { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+.logos img { height: 7rem; width: auto; padding: .25rem; background: #fff; border-radius: 6px; border: 1px solid var(--line); }
+footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <p class="edition">13th edition</p>
+  <h1><img src="img/wesaac2019-banner.png" alt="WESAAC 2019" width="1024" height="440"></h1>
+  <p class="full">Workshop-School on Agents, Environments, and Applications</p>
+  <p class="when">2–4 May 2019 · Universidade Federal de Santa Catarina · Florianópolis, Brazil</p>
+  <p class="archive">This is the archived website of a past event. Papers, slides and photos remain available below.</p>
+ </div>
+</header>
+
+<nav aria-label="Menu">
+ <ul>
+  <li><a href="#about">About</a></li>
+  <li><a href="#proceedings">Proceedings</a></li>
+  <li><a href="#program">Program</a></li>
+  <li><a href="#lectures">Lectures</a></li>
+  <li><a href="#best-papers">Best papers</a></li>
+  <li><a href="#committees">Committees</a></li>
+  <li><a href="#gallery">Gallery</a></li>
+  <li><a href="#contact">Contact</a></li>
+  <li class="lang"><a href="pt.html">Português</a></li>
+ </ul>
+</nav>
+
+<main class="wrap">
+
+<section id="about">
+ <h2>About</h2>
+ <p class="lead">WESAAC is a Brazilian event on autonomous agents and multi-agent systems that combines lectures (the <em>workshop</em>) and short courses (the <em>school</em>), bringing students together with established researchers in the field.</p>
+ <p>The 2019 edition was held at UFSC, in Florianópolis. It aimed to prepare future generations of Brazilian researchers, disseminate ongoing research and offer a forum for work at all levels, from undergraduate to PhD projects.</p>
+ <details>
+  <summary>Call for papers (archived)</summary>
+  <p>Topics included agent architectures and theories, cooperation and coordination, agent-based software development, agent organizations and normative systems, agent communication, agent-based simulation, specification and verification of multi-agent systems, machine learning and planning in agent systems, and applications.</p>
+  <p>Papers in Portuguese or English, SBC template: full papers up to 12 pages, short papers 4 to 6 pages. Submission deadline: 31 March 2019. Notification: 16 April 2019. Final version: 26 April 2019.</p>
+ </details>
+</section>
+
+<section id="proceedings">
+ <h2>Proceedings</h2>
+ <div class="proc">
+  <a class="button" href="paper/AnaisWesaac2019Completo.pdf">Download full proceedings (PDF)</a>
+  <p>28 papers, presented in five technical sessions. Individual papers and slides are listed in the program below.</p>
+ </div>
+</section>
+
+<section id="program">
+ <h2>Program</h2>
+ <p>Lectures took place at Auditório Castro (EPS) and short courses at LabINE 101 (INE).</p>
+ <div class="grid-wrap">
+  <table class="grid">
+   <thead><tr><th></th><th>Thu, 2 May</th><th>Fri, 3 May</th><th>Sat, 4 May</th></tr></thead>
+   <tbody>
+    <tr><th>7:30</th><td>Registration · Opening</td><td></td><td></td></tr>
+    <tr><th>8:00</th><td><a href="#lectures">Lecture 1 · Cristina Baroglio</a></td><td><a href="#full-3">Full Papers 3</a></td><td><a href="#short-2">Short Papers 2</a></td></tr>
+    <tr><th>10:00</th><td>Coffee break</td><td>Coffee break</td><td>Coffee break</td></tr>
+    <tr><th>10:30</th><td><a href="#full-1">Full Papers 1</a></td><td><a href="#lectures">Short course 1 · Jason</a></td><td><a href="#lectures">Short course 2 · NetLogo</a></td></tr>
+    <tr><th>12:00</th><td>Lunch</td><td>Lunch</td><td>Lunch</td></tr>
+    <tr><th>14:00</th><td><a href="#full-2">Full Papers 2</a></td><td><a href="#lectures">Short course 1 · Jason</a></td><td><a href="#lectures">Short course 2 · NetLogo</a></td></tr>
+    <tr><th>16:00</th><td>Coffee break</td><td>Coffee break</td><td>Coffee break</td></tr>
+    <tr><th>16:30</th><td><a href="#short-1">Short Papers 1</a></td><td><a href="#lectures">Lecture 2 · Maiquel de Brito</a></td><td><a href="#lectures">Lecture 3 · Ingrid Nunes</a></td></tr>
+    <tr><th>18:00</th><td></td><td></td><td>Closing</td></tr>
+   </tbody>
+  </table>
+ </div>
+<section class="session" id="full-1">
+ <h3>Full Papers 1 <small>2 May 2019 · 10:30–12:00</small></h3>
+ <ol class="papers">
+  <li>
+   <span class="time">10:30</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_7.pdf">Análise Comparativa entre Ferramentas de Simulação Multiagente</a> <span class="badge">ICCEEg</span>
+    <p class="authors">Ricardo A. Machado, Giulia B. Silveira, Marla P. Melo, Cleo Z. Billa, Diana Francisca Adamatti</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_7.pdf">PDF</a> · <a href="slide/7.pdf">slides</a> · #7</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">10:50</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_4.pdf">Uma Revisão dos Métodos para Geração e Execução de Testes em Sistemas Multiagentes</a> <span class="badge">ICCEEg</span>
+    <p class="authors">Ricardo Machado, Eder Gonçalves</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_4.pdf">PDF</a> · #4</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">11:10</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_19.pdf">Scrumie: Jogo orientado a agentes para ensino de Scrum</a> <span class="badge">ADCAIJ</span>
+    <p class="authors">Bruna Costa Cons, Leonardo Lima Marinho, Suelen Regina C. Dos Santos, Marcelo Schots, Vera Werneck</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_19.pdf">PDF</a> · <a href="slide/19.pdf">slides</a> · #19</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">11:30</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_8.pdf">Decisão por parceiros de Transferência de Tecnologia: uma abordagem baseada em agentes</a>
+    <p class="authors">Adriana N. Reis</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_8.pdf">PDF</a> · #8</p>
+   </div>
+  </li>
+ </ol>
+</section>
+<section class="session" id="full-2">
+ <h3>Full Papers 2 <small>2 May 2019 · 14:00–16:00</small></h3>
+ <ol class="papers">
+  <li>
+   <span class="time">14:00</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_1.pdf">Slavery in Material Agent Societies</a> <span class="badge">ADCAIJ</span>
+    <p class="authors">Antonio Carlos Rocha Costa</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_1.pdf">PDF</a> · <a href="slide/1.pdf">slides</a> · #1</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">14:20</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_20.pdf">Instituições em Sistemas Multiagentes à luz da Teria da Construção da Realidade Social</a>
+    <p class="authors">Rafhael Cunha, Jomi Hübner, Maiquel de Brito</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_20.pdf">PDF</a> · <a href="slide/20.pdf">slides</a> · #20</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">14:40</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_31.pdf">Efeitos de Estratégias de Distribuição de Recompensas em Coalizões Baseadas em Agentes: Resultados Preliminares</a> <span class="badge">RITA</span>
+    <p class="authors">Luís Gustavo Ludescher, Jaime Sichman</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_31.pdf">PDF</a> · <a href="slide/31.pdf">slides</a> · #31</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">15:10</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_24.pdf">Protocolo de Interação Entre SMA Embarcados Bio-Inspirado na Relação de Predatismo</a> <span class="badge">ICCEEg</span>
+    <p class="authors">Vinicius Souza de Jesus, Fabian Cesar Pereira Brandão Manoel, Carlos Eduardo Pantoja</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_24.pdf">PDF</a> · <a href="slide/24.pdf">slides</a> · #24</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">15:35</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_10.pdf">Modelagem Baseada em Agentes para Análise de Recursos Hídricos</a> <span class="badge">RITA</span>
+    <p class="authors">Giovani Farias, Miriam Born, Bruna Leitzke, Marilton Aguiar, Diana Francisca Adamatti</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_10.pdf">PDF</a> · <a href="slide/10.pdf">slides</a> · #10</p>
+   </div>
+  </li>
+ </ol>
+</section>
+<section class="session" id="full-3">
+ <h3>Full Papers 3 <small>3 May 2019 · 8:00–10:00</small></h3>
+ <ol class="papers">
+  <li>
+   <span class="time">8:00</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_6.pdf">Finding new routes for integrating Multi-Agent Systems using Apache Camel</a> <span class="badge">ADCAIJ</span>
+    <p class="authors">Cleber Jorge Amaral, Sérgio Pereira Bernardes, Mateus Conceição, Jomi Fred Hubner, Luis Pedro Arenhart Lampert, Otavio Arruda Matoso, Maicon Rafael Zatelli</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_6.pdf">PDF</a> · <a href="slide/6.pdf">slides</a> · #6</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">8:20</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_22.pdf">Exposing agents as web services: a case study using JADE and SPADE</a> <span class="badge">ADCAIJ</span>
+    <p class="authors">Henrique Rodrigues, Arthur Casals, Anarosa Alves Franco Brandão</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_22.pdf">PDF</a> · <a href="slide/22.pdf">slides</a> · #22</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">8:40</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_30.pdf">Sistema de Recomposição Automática para Rede de Distribuição de Energia Desenvolvido em JADE</a>
+    <p class="authors">Raimundo Furtado Sampaio, Lucas Silveira Melo, Ruth Pastôra Saraiva Leão, Giovanni Cordeiro Barroso</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_30.pdf">PDF</a> · <a href="slide/30.pdf">slides</a> · #30</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">9:00</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_16.pdf">Algoritmo distribuído para autorrecuperação de smart grids utilizando um sistema multiagente reativo</a> <span class="badge">ADCAIJ</span>
+    <p class="authors">Italo Ramon Campos, Filipe Saraiva</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_16.pdf">PDF</a> · <a href="slide/16.pdf">slides</a> · #16</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">9:20</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_18.pdf">Mosaik e PADE: Sistemas Multiagentes e Co-Simulação para Modelagem de Redes Elétricas Inteligentes</a> <span class="badge">RITA</span>
+    <p class="authors">Lucas Melo, Filipe Saraiva, Ruth Leão, Raimundo Sampaio, Giovanni Barroso</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_18.pdf">PDF</a> · <a href="slide/18.pdf">slides</a> · #18</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">9:40</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_21.pdf">Arisa Nest – Uma Plataforma Baseada na Nuvem para Desenvolvimento de Assistentes Virtuais</a> <span class="badge">ADCAIJ</span>
+    <p class="authors">Saulo Popov Zambiasi, Ricardo J. Rabelo</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_21.pdf">PDF</a> · <a href="slide/21.pdf">slides</a> · #21</p>
+   </div>
+  </li>
+ </ol>
+</section>
+<section class="session" id="short-1">
+ <h3>Short Papers 1 <small>2 May 2019 · 16:30–18:00</small></h3>
+ <ol class="papers">
+  <li>
+   <span class="time">16:30</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_29.pdf">Uma Proposta de Síntese Automática de Normas para Sistemas Multiagentes</a>
+    <p class="authors">Jhonatan Alves, Jomi Hubner, Jerusa Marchi</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_29.pdf">PDF</a> · <a href="slide/29.pdf">slides</a> · #29</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">16:45</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_25.pdf">Implementação de Diálogos Argumentativos em Sistemas Multiagentes</a>
+    <p class="authors">Adler Mateus Cachuba, Ayslan Trevisan Possebom</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_25.pdf">PDF</a> · #25</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">17:00</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_5.pdf">Organização de lascas de madeira: uma análise utilizando simulação baseada em agentes</a>
+    <p class="authors">Carlos E. P. de Quadros, Vágner de Oliveira Gabriel, Alessandro de L. Bicho, Diana Adamatti</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_5.pdf">PDF</a> · <a href="slide/5.pdf">slides</a> · #5</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">17:15</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_2.pdf">Um estudo voltado à Modelos Ambientais envolvendo Sistemas Multiagentes e/ou Jogos de Papéis</a>
+    <p class="authors">Bruna Silva Leitzke, Diana Adamatti</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_2.pdf">PDF</a> · <a href="slide/2.pdf">slides</a> · #2</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">17:30</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_9.pdf">Sistemas Multiagente e Jogos de Papéis para Gestão de Recursos Naturais</a>
+    <p class="authors">Bruna Leitzke, Giovani Farias, Marilton Aguiar, Marla Melo, Matheus Gonçalves, Miriam Born, Paulo Rodrigues, Vinicius Martins, Diana Francisca Adamatti, Raquel M. Barbosa</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_9.pdf">PDF</a> · <a href="slide/9.pdf">slides</a> · #9</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">17:45</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_3.pdf">Estudo das emoções em multidões</a>
+    <p class="authors">Michael Olmos Trujillo, Marla Melo, Diana Adamatti, Leonardo Emmendorfer</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_3.pdf">PDF</a> · <a href="slide/3.pdf">slides</a> · #3</p>
+   </div>
+  </li>
+ </ol>
+</section>
+<section class="session" id="short-2">
+ <h3>Short Papers 2 <small>4 May 2019 · 8:00–10:00</small></h3>
+ <ol class="papers">
+  <li>
+   <span class="time">8:00</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_15.pdf">Tolerância a Faltas em Sistemas Multiagentes Multidimensionais</a> <span class="badge">ADCAIJ</span>
+    <p class="authors">Luis Pedro Arenhart Lampert, Jomi Fred Hubner, Maicon Rafael Zatelli</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_15.pdf">PDF</a> · <a href="slide/15.pdf">slides</a> · #15</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">8:15</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_11.pdf">Algoritmos de coordenação para veículos autônomos em cidades inteligentes</a>
+    <p class="authors">Vilson de Deus Corrêa Júnior, Tiago Luiz Schmitz</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_11.pdf">PDF</a> · <a href="slide/11.pdf">slides</a> · #11</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">8:30</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_17.pdf">Representação de Objetos do Código de Trânsito Através de Uma Ontologia Para Aplicação em um Veı́culo Autônomo</a>
+    <p class="authors">Vithor Ferreira, Gleifer Alves</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_17.pdf">PDF</a> · <a href="slide/17.pdf">slides</a> · #17</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">8:45</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_14.pdf">Classificação das Abordagens de Integração de Agentes com Aplicações Heterogêneas</a>
+    <p class="authors">Otávio Arruda Matoso, Jomi Fred Hubner, Maicon Rafael Zatelli</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_14.pdf">PDF</a> · <a href="slide/14.pdf">slides</a> · #14</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">9:15</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_12.pdf">Uma comparação entre soluções de smart parkings baseados em agentes inteligentes</a>
+    <p class="authors">Alexandre Mellado, Gleifer Alves, André Pinz Borges</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_12.pdf">PDF</a> · <a href="slide/12.pdf">slides</a> · #12</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">9:30</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_13.pdf">Proposta de implantação de um sistema ciber-físico para um Smart Parking baseado em agentes inteligentes</a>
+    <p class="authors">Pedro Warmling Botelho, André Pinz Borges, Gleifer Vaz Alves</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_13.pdf">PDF</a> · <a href="slide/13.pdf">slides</a> · #13</p>
+   </div>
+  </li>
+  <li>
+   <span class="time">9:45</span>
+   <div>
+    <a class="title" href="paper/WESAAC_2019_paper_23.pdf">Ritmo Circadiano e a Variável Dor: Revisão Sistemática com a utilização de Simulação Multiagente</a>
+    <p class="authors">Angélica Theis dos Santos, Catia Maria dos Santos Machado, André Andrade Longaray, Diana Francisca Adamatti</p>
+    <p class="links"><a href="paper/WESAAC_2019_paper_23.pdf">PDF</a> · <a href="slide/23.pdf">slides</a> · #23</p>
+   </div>
+  </li>
+ </ol>
+</section>
+</section>
+
+<section id="lectures">
+ <h2>Lectures and short courses</h2>
+ <div class="talks">
+<article class="talk">
+ <p class="kind">Lecture 1</p>
+ <h3><a href="slide/cristina.pdf">Accountability: from the social sciences to software engineering</a></h3>
+ <p class="speaker">Profa. Dra. Cristina Baroglio</p>
+ <p lang="en">Agent organizations are an effective abstraction for modularizing the software by functionally decomposing a goal (organizational goal) into subgoals, that are, then, assigned to the agents through obligations. Obedience, however, cannot be given for granted: agents will satisfy an obligation only when this is functional to the achievement of their own goals, and faults may happen. An interesting perspective is opened by seeing accountabilities and responsibilities, that each agent autonomously takes on, as key concepts for software modularization, starting from its design throughout the development of software. Accountabilities are relationships between agents that allow: (i}) agents to identify who should give restitution to whom for a certain state of the organization, (ii) organizations to have the right claim that their agents (i.e. agents that are under the regulation of stipulated norms) will provide accompanying proofs about their behavior either certifying tasks were executed up to agreed standards, or explaining what prevented from staying up to those standards. In this talk I will introduce the notion of accountability and explain its utility for agent programming and for increasing the robustness of multiagent organizations.</p>
+ <details><summary>Short CV</summary><p lang="en">Cristina Baroglio took her ``Laurea&#x27;&#x27; degree in Computer Science at the University of Torino, Italy, in 1991 and a Ph.D. in Cognitive Sciences at the same university in 1996. Since 2005 she is an associate professor at the Department of Computer Science in the University of Torino.</p></details>
+</article>
+<article class="talk">
+ <p class="kind">Lecture 2</p>
+ <h3><a href="slide/ingrid.pdf">Extensions of the BDI Architecture as Reusable Solutions to Ease the Development of Sophisticated BDI Agents</a></h3>
+ <p class="speaker">Profa. Dra. Ingrid Nunes (UFRGS)</p>
+ <p lang="en">The Belief-Desire-Intention (BDI) architecture is widely known and largely used to develop autonomous agents. It has key components connected by a reasoning cycle that drives agent actions. This reasoning cycle includes functions that can be customised to provide agents with sophisticated behaviour such as making informed decisions about which course of actions (i.e., a plan) is more suitable considering the current environment state when multiple plans can be used. In this talk, I&#x27;ll first demonstrate the potential of the BDI architecture by introducing our BDI-agent-based solution for combating DDoS attacks. Then, I&#x27;ll overview our proposed approaches that extend the BDI architecture to support the development of BDI agents with improved plan selection. Finally, I&#x27;ll present our latest extension to the BDI architecture that supports the construction of resilient systems by means of BDI agents that can autonomously manage remediation actions with the goal of keeping systems operational under abnormal conditions.</p>
+ <details><summary>Short CV</summary><p lang="en">Ingrid Nunes is a Professor Adjunto (tenured position) of the Instituto de Informática at the Federal University of Rio Grande do Sul (UFRGS), Porto Alegre, Brazil. She is the head of the Prosoft research group, and holds a research productivity (PQ) fellowship Level 2 granted by CNPq. She completed her undergraduate studies in Computer Science at UFRGS (2006), obtained her Master&#x27;s (2009) and Doctor&#x27;s (2012) degree in Informatics from the Pontifical Catholic University of Rio de Janeiro (PUC-Rio). Her phd was in cooperation with King&#x27;s College London (UK), under a sandwich Ph.D. programme of one year, and with University of Waterloo (Canada), with three three-month research visits. In 2016-2017, she was on a sabbatical year at TU Dortmund, Germany, with a CAPES-Alexander von Humboldt Postdoctoral Fellowship. She was also a post-doc researcher at PUC-Rio in the Software Engineering Laboratory (LES) (2012), and has experience in the industry, where she worked as a software developer from 2005 to 2007. She is a section editor of the Scientific Initiation Magazine (REIC) and member of the Brazilian Computer Society (SBC). Her main research areas are software engineering and artificial intelligence.</p></details>
+</article>
+<article class="talk">
+ <p class="kind">Lecture 3</p>
+ <h3><a href="slide/maiquel.pdf">Artificial Institutions supporting the regulation in Multi-Agent Systems</a></h3>
+ <p class="speaker">Prof. Dr. Maiquel De Brito (UFSC)</p>
+ <p lang="en">Multi-Agent Systems may be seen as agent societies as their participants usually have some social behavior. These societies often require some regulation to conciliate the individual goals of the autonomous agents with the social expectations of the system. Several abstractions such as norms, organizations, institutions, commitments, etc., usually inspired in human societies, have been proposed to regulate agent societies. This talk will focus on the notion of Artificial Institutions as a structural component of the agent societies, exploring its relation with other social concepts proposed to regulate the activities of the agents.</p>
+ <details><summary>Short CV</summary><p lang="en">Maiquel de Brito is professor of the Department of Control and Automation Engineering and Computation in the Federal University of Santa Catarina. He has a bachelor degree in Computer Science from the Feevale University (2005) and Master&#x27;s (2012) and PhD&#x27;s (2016) degree from the Graduate Program in Automation and Systems Engineering at UFSC. Part of his PhD research was done in the Ecole Nationale Supéurieure des Mines de Saint-Etienne (France) where he spent a year. His research interests include Multi-Agent Systems, focusing on models, languages and tools to cover social aspects in this kind of system</p></details>
+</article>
+<article class="talk">
+ <p class="kind">Short course 1</p>
+ <h3>Agent-oriented programming</h3>
+ <p class="speaker">Prof. Dr. Maicon Rafael Zatelli (UFSC)</p>
+ <p lang="en">In this course, we will briefly review some aspects of agent-oriented programming and then focus on Jason, a language to develop multi-agent systems. The course will be divided in two main parts: (I) a more expositive part, in order to discuss a little about-agent oriented programming and introcuce the Jason language (mainly its syntax and semantics) and how its interpreter works (mainly the agent reasoning cycle), and (II) a more practical part, where some problems will be introduced and how they can be solved using the Jason language. In addition, in order to give some more practice in agent programming, the students will be asked to change some of the programs to solve small changes in the presented problems as well as students will be asked to build a solution from scratch to a different problem</p>
+ <details><summary>Short CV</summary><p lang="en">Maicon Rafael Zatelli is currently a professor at the Department of Informatics and Statistics at the Federal University of Santa Catarina (UFSC). He has a bachelor&#x27;s degree (finished in 2010) in Computer Science from the Regional University of Blumenau (FURB) and master&#x27;s (finished in 2013) and PhD&#x27;s (finished in 2017) degree from the Graduate Program in Automation and Systems Engineering at UFSC, where the PhD was done also in part at the Università di Bologna (Itália), from 2015 to 2016. The topics of research in both, the master dissertation and the PhD thesis, were related to multi-agent systems (MAS), in special the interaction in MAS and how to exploit concurrency to improve MAS performance. Currently, his research interests are related to the development of tools and languages to program and execute MAS as well as theory of computation and algorithms.</p></details>
+</article>
+<article class="talk">
+ <p class="kind">Short course 2</p>
+ <h3>NetLogo - A tool for agent modeling and simulation</h3>
+ <p class="speaker">Profa. Dra. Diana F. Adamatti (FURG)</p>
+ <p lang="en">This is a practical workshop, where the NetLogo tool will be presented, from practical examples. Students will study some examples and modify them for better understanding. NetLogo uses the Logo language, which although very simple, provides the development of complex and robust applications. It can be used by beginners, because it does not require high abstraction level.</p>
+ <details><summary>Short CV</summary><p lang="en">Diana Adamatti is an assistant professor of Artificial Intelligence in the Computer Science Center, Universidade Federal do Rio Grande (FURG), Brazil. She was a post-doctoral researcher at the Istituto di Scienze e Tecnologie della Cognizione (ISCT) of the Consiglio Nazionale delle Ricerche (CNR) in Rome, Italy, and she has been an active researcher in the Brazilian agent community. Research fields of interest include Multiagent Systems, Social Simulation and Computational Games.</p></details>
+</article>
+ </div>
+</section>
+
+<section id="best-papers">
+ <h2>Best papers</h2>
+ <p>Selected papers were invited to submit extended versions to the following journals.</p>
+ <div class="venues">
+<div class="venue">
+ <h4><a href="https://seer.ufrgs.br/rita">RITA: Revista de Informática Teórica e Aplicada</a></h4>
+ <ul><li><a href="paper/WESAAC_2019_paper_10.pdf">Modelagem Baseada em Agentes para Análise de Recursos Hídricos</a><br><span class="authors">Giovani Farias, Miriam Born, Bruna Leitzke, Marilton Aguiar, Diana Francisca Adamatti</span></li><li><a href="paper/WESAAC_2019_paper_31.pdf">Efeitos de Estratégias de Distribuição de Recompensas em Coalizões Baseadas em Agentes: Resultados Preliminares</a><br><span class="authors">Luís Gustavo Ludescher, Jaime Sichman</span></li><li><a href="paper/WESAAC_2019_paper_18.pdf">Mosaik e PADE: Sistemas Multiagentes e Co-Simulação para Modelagem de Redes Elétricas Inteligentes</a><br><span class="authors">Lucas Melo, Filipe Saraiva, Ruth Leão, Raimundo Sampaio, Giovanni Barroso</span></li></ul>
+</div>
+<div class="venue">
+ <h4><a href="https://adcaij.usal.es">ADCAIJ: Advances in Distributed Computing and Artificial Intelligence Journal</a></h4>
+ <ul><li><a href="paper/WESAAC_2019_paper_15.pdf">Tolerância a Faltas em Sistemas Multiagentes Multidimensionais</a><br><span class="authors">Luis Pedro Arenhart Lampert, Jomi Fred Hubner, Maicon Rafael Zatelli</span></li><li><a href="paper/WESAAC_2019_paper_6.pdf">Finding new routes for integrating Multi-Agent Systems using Apache Camel</a><br><span class="authors">Cleber Jorge Amaral, Sérgio Pereira Bernardes, Mateus Conceição, Jomi Fred Hubner, Luis Pedro Arenhart Lampert, Otavio Arruda Matoso, Maicon Rafael Zatelli</span></li><li><a href="paper/WESAAC_2019_paper_16.pdf">Algoritmo distribuído para autorrecuperação de smart grids utilizando um sistema multiagente reativo</a><br><span class="authors">Italo Ramon Campos, Filipe Saraiva</span></li><li><a href="paper/WESAAC_2019_paper_22.pdf">Exposing agents as web services: a case study using JADE and SPADE</a><br><span class="authors">Henrique Rodrigues, Arthur Casals, Anarosa Alves Franco Brandão</span></li><li><a href="paper/WESAAC_2019_paper_1.pdf">Slavery in Material Agent Societies</a><br><span class="authors">Antonio Carlos Rocha Costa</span></li><li><a href="paper/WESAAC_2019_paper_21.pdf">Arisa Nest – Uma Plataforma Baseada na Nuvem para Desenvolvimento de Assistentes Virtuais</a><br><span class="authors">Saulo Popov Zambiasi, Ricardo J. Rabelo</span></li><li><a href="paper/WESAAC_2019_paper_19.pdf">Scrumie: Jogo orientado a agentes para ensino de Scrum</a><br><span class="authors">Bruna Costa Cons, Leonardo Lima Marinho, Suelen Regina C. Dos Santos, Marcelo Schots, Vera Werneck</span></li></ul>
+</div>
+<div class="venue">
+ <h4><a href="https://www.icceeg.c3.furg.br">ICCEEg: Revista Jr de Iniciação Científica em Ciências Exatas e Engenharia</a></h4>
+ <ul><li><a href="paper/WESAAC_2019_paper_24.pdf">Protocolo de Interação Entre SMA Embarcados Bio-Inspirado na Relação de Predatismo</a><br><span class="authors">Vinicius Souza de Jesus, Fabian Cesar Pereira Brandão Manoel, Carlos Eduardo Pantoja</span></li><li><a href="paper/WESAAC_2019_paper_4.pdf">Uma Revisão dos Métodos para Geração e Execução de Testes em Sistemas Multiagentes</a><br><span class="authors">Ricardo Machado, Eder Gonçalves</span></li><li><a href="paper/WESAAC_2019_paper_7.pdf">Análise Comparativa entre Ferramentas de Simulação Multiagente</a><br><span class="authors">Ricardo A. Machado, Giulia B. Silveira, Marla P. Melo, Cleo Z. Billa, Diana Francisca Adamatti</span></li></ul>
+</div>
+ </div>
+</section>
+
+<section id="committees">
+ <h2>Committees</h2>
+ <div class="chairs">
+  <div><h4>General chair</h4><p>Jerusa Marchi (UFSC)</p></div>
+  <div><h4>Program chairs</h4><p>Gustavo Giménez Lugo (UTFPR)<br>Gleifer Vaz Alves (UTFPR)</p></div>
+  <div><h4>Local organization</h4><p>Ricardo Azambuja Silveira (UFSC)<br>Saulo Popov Zambiasi (UNISUL)<br>Jomi Fred Hübner (UFSC)<br>Maicon Rafael Zatelli (UFSC)</p></div>
+ </div>
+ <h3>Program committee</h3>
+ <ul class="reviewers"><li>Fernanda Alencar (UFPE)</li><li>Cleo Billa (FURG)</li><li>Maiquel de Brito (IFRS)</li><li>Gustavo Augusto Lima de Campos (UECE)</li><li>Mariela Cortés (UECE)</li><li>Graçaliz Dimuro (FURG)</li><li>Jomi Fred Hübner (UFSC)</li><li>Rejane Frozza (UNISC)</li><li>Gustavo Giménez-Lugo (UTFPR)</li><li>Eder Mateus Nunes Gonçalves (FURG)</li><li>Ana Paula Lemke (IFRS)</li><li>Luis Gustavo Nardin (BTU Cottbus)</li><li>Guillermo R. Simari (Universidad Nacional del Sur, Argentina)</li><li>Maicon Zatelli (UFSC)</li><li>Cesar A. Tacla (UTFPR)</li><li>Ricardo Choren (IME)</li><li>Paulo Trigo (ISEL, Portugal)</li><li>Antonio Carlos Rocha Costa (FURG, PUCRS)</li><li>Vera Maria Benjamim Werneck (UERJ)</li><li>João Luis Tavares da Silva (UNIFTEC)</li><li>Ricardo Azambuja Silveira (UFSC)</li><li>Viviane Torres da Silva (IBM)</li><li>Jerusa Marchi (UFSC)</li><li>Gleifer Vaz Alves (UTFPR)</li><li>André Pinz Borges (UTFPR)</li><li>Paulo Leitão (IPB, Portugal)</li><li>Diana Francisca Adamatti (FURG)</li><li>Raquel Barbosa (IFRS)</li><li>Joilson Batista de Almeida Rêgo (UFAL)</li><li>Olivier Boissier (Mines Saint-Étienne)</li><li>Rafael H. Bordini (PUCRS)</li><li>Anarosa Alves Franco Brandão (USP)</li><li>Sara Casare (USP)</li><li>Paulo A. L. Castro (ITA)</li><li>Fernando De La Prieta (Univ. Salamanca)</li><li>Francisca Raquel de Vasconcelos Silveira (IFCE)</li><li>João Leite (Univ. NOVA de Lisboa)</li><li>Álvaro Moreira (UFRGS)</li><li>Helder Coelho (FCUL, Portugal)</li><li>Alessandro Ricci (Univ. Bologna)</li><li>Paulo Rosa (IME)</li><li>Marilton Sanchotene de Aguiar (UFPel)</li><li>Jaime Sichman (USP)</li><li>Patricia Tedesco (UFPE)</li><li>Carine Webber (UCS)</li><li>Paulo Novais (Univ. Minho)</li><li>Luis Antunes (Univ. Lisboa)</li><li>Túlio Lima Baségio (IFRS)</li><li>Clarissa Xavier (UFRGS/UFBA)</li><li>Gabriel Ramos (VUB, Belgium)</li><li>Ricardo Grunitzki (UFRGS)</li><li>Artur Freitas (PUCRS)</li></ul>
+</section>
+
+<section id="gallery">
+ <h2>Gallery</h2>
+ <div class="gallery">
+  <a href="img/gallery/IMG_20190502_082305233.jpg"><img src="img/gallery/thumb/IMG_20190502_082305233.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_082320009.jpg"><img src="img/gallery/thumb/IMG_20190502_082320009.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_082342298.jpg"><img src="img/gallery/thumb/IMG_20190502_082342298.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_103330949.jpg"><img src="img/gallery/thumb/IMG_20190502_103330949.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_105011581_BURST000_COVER_TOP.jpg"><img src="img/gallery/thumb/IMG_20190502_105011581_BURST000_COVER_TOP.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_110707971_HDR.jpg"><img src="img/gallery/thumb/IMG_20190502_110707971_HDR.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_112502591.jpg"><img src="img/gallery/thumb/IMG_20190502_112502591.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_112945232_HDR.jpg"><img src="img/gallery/thumb/IMG_20190502_112945232_HDR.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_141039597.jpg"><img src="img/gallery/thumb/IMG_20190502_141039597.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_143436446.jpg"><img src="img/gallery/thumb/IMG_20190502_143436446.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_143443065.jpg"><img src="img/gallery/thumb/IMG_20190502_143443065.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_150054821.jpg"><img src="img/gallery/thumb/IMG_20190502_150054821.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_153114307.jpg"><img src="img/gallery/thumb/IMG_20190502_153114307.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_163359970.jpg"><img src="img/gallery/thumb/IMG_20190502_163359970.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_163438684.jpg"><img src="img/gallery/thumb/IMG_20190502_163438684.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_165118787.jpg"><img src="img/gallery/thumb/IMG_20190502_165118787.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_165210886.jpg"><img src="img/gallery/thumb/IMG_20190502_165210886.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_170523170.jpg"><img src="img/gallery/thumb/IMG_20190502_170523170.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_170616318.jpg"><img src="img/gallery/thumb/IMG_20190502_170616318.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_171807359.jpg"><img src="img/gallery/thumb/IMG_20190502_171807359.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_171821681.jpg"><img src="img/gallery/thumb/IMG_20190502_171821681.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_173805016.jpg"><img src="img/gallery/thumb/IMG_20190502_173805016.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190502_173815355.jpg"><img src="img/gallery/thumb/IMG_20190502_173815355.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_080424377.jpg"><img src="img/gallery/thumb/IMG_20190503_080424377.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_081922177.jpg"><img src="img/gallery/thumb/IMG_20190503_081922177.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_082016738.jpg"><img src="img/gallery/thumb/IMG_20190503_082016738.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_084053419.jpg"><img src="img/gallery/thumb/IMG_20190503_084053419.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_090009190.jpg"><img src="img/gallery/thumb/IMG_20190503_090009190.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_090009191.jpg"><img src="img/gallery/thumb/IMG_20190503_090009191.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_090009192.jpg"><img src="img/gallery/thumb/IMG_20190503_090009192.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_090009193.jpg"><img src="img/gallery/thumb/IMG_20190503_090009193.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_090009194.jpg"><img src="img/gallery/thumb/IMG_20190503_090009194.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_090009195.jpg"><img src="img/gallery/thumb/IMG_20190503_090009195.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_103621888.jpg"><img src="img/gallery/thumb/IMG_20190503_103621888.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_103625214.jpg"><img src="img/gallery/thumb/IMG_20190503_103625214.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_103634885.jpg"><img src="img/gallery/thumb/IMG_20190503_103634885.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_103634885b.jpg"><img src="img/gallery/thumb/IMG_20190503_103634885b.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_103634886.jpg"><img src="img/gallery/thumb/IMG_20190503_103634886.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_103634887.jpg"><img src="img/gallery/thumb/IMG_20190503_103634887.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_103634888.jpg"><img src="img/gallery/thumb/IMG_20190503_103634888.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190503_103634889.jpg"><img src="img/gallery/thumb/IMG_20190503_103634889.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190504_081826539.jpg"><img src="img/gallery/thumb/IMG_20190504_081826539.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190504_081841046.jpg"><img src="img/gallery/thumb/IMG_20190504_081841046.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190504_083319998.jpg"><img src="img/gallery/thumb/IMG_20190504_083319998.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190504_084811411.jpg"><img src="img/gallery/thumb/IMG_20190504_084811411.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190504_090236402.jpg"><img src="img/gallery/thumb/IMG_20190504_090236402.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190504_091852752.jpg"><img src="img/gallery/thumb/IMG_20190504_091852752.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190504_095329320.jpg"><img src="img/gallery/thumb/IMG_20190504_095329320.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190504_095335792_BURST000_COVER_TOP.jpg"><img src="img/gallery/thumb/IMG_20190504_095335792_BURST000_COVER_TOP.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190504_103725269.jpg"><img src="img/gallery/thumb/IMG_20190504_103725269.jpg" alt="" loading="lazy"></a>
+  <a href="img/gallery/IMG_20190504_175009767.jpg"><img src="img/gallery/thumb/IMG_20190504_175009767.jpg" alt="" loading="lazy"></a>
+ </div>
+</section>
+
+<section id="contact">
+ <h2>Contact</h2>
+ <p>Ricardo Azambuja Silveira · Jerusa Marchi<br>
+ Centro Tecnológico, Universidade Federal de Santa Catarina<br>
+ Florianópolis, SC · <a href="mailto:wesaac@contato.ufsc.br">wesaac@contato.ufsc.br</a></p>
+ <h3>Organization and support</h3>
+ <div class="logos">
+  <a href="https://www.fapesc.sc.gov.br"><img src="img/logos/fapesc.png" alt="FAPESC" loading="lazy"></a>
+  <a href="https://www.feesc.org.br"><img src="img/logos/feesc.png" alt="FEESC" loading="lazy"></a>
+  <a href="https://ufsc.br"><img src="img/logos/ufsc.png" alt="UFSC" loading="lazy"></a>
+  <a href="https://www.utfpr.edu.br"><img src="img/logos/utfpr.png" alt="UTFPR" loading="lazy"></a>
+  <a href="https://pgeas.ufsc.br"><img src="img/logos/pgeas.png" alt="PGEAS/UFSC" loading="lazy"></a>
+  <a href="https://www.unisul.br"><img src="img/logos/unisul.png" alt="Unisul" loading="lazy"></a>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">WESAAC 2019 · Static archive of the original event website.</div>
+</footer>
+
+</body>
+</html>
